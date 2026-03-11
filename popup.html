@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lupus Leads</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      background: #0a0a0a;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1f1f1f;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f5a623, #e8920e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #000;
+    }
+
+    .header-text h1 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .header-text p {
+      font-size: 10px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status-row.ok   { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.2); }
+    .status-row.warn { background: rgba(245,166,35,.1);  border: 1px solid rgba(245,166,35,.2); }
+    .status-row.err  { background: rgba(239,68,68,.1);   border: 1px solid rgba(239,68,68,.2); }
+
+    .status-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green  { background: #34d399; box-shadow: 0 0 6px #34d39966; }
+    .dot-yellow { background: #f5a623; box-shadow: 0 0 6px #f5a62366; }
+    .dot-red    { background: #ef4444; box-shadow: 0 0 6px #ef444466; }
+
+    .btn {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: opacity .15s;
+    }
+
+    .btn:hover { opacity: .85; }
+    .btn-primary { background: #f5a623; color: #000; }
+    .btn-ghost   { background: #1a1a1a; color: #aaa; border: 1px solid #2a2a2a; }
+
+    .version {
+      text-align: center;
+      font-size: 10px;
+      color: #444;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">L</div>
+    <div class="header-text">
+      <h1>Lupus Leads</h1>
+      <p>Extensão de Automação</p>
+    </div>
+  </div>
+
+  <div id="ext-status" class="status-row warn">
+    <span class="status-label">Verificando...</span>
+    <span class="status-dot dot-yellow"></span>
+  </div>
+
+  <div id="ig-status" class="status-row warn">
+    <span class="status-label">Instagram: verificando...</span>
+    <span class="status-dot dot-yellow"></span>
+  </div>
+
+  <button id="btn-open-panel" class="btn btn-primary" style="margin-top:12px">
+    Abrir Painel
+  </button>
+
+  <button id="btn-open-ig" class="btn btn-ghost">
+    Abrir Instagram
+  </button>
+
+  <p class="version">v1.0.0 — Lupus Leads Extension</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

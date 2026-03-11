@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Lupus Leads",
+  "version": "1.0.0",
+  "description": "Ponte entre o painel Lupus Leads e o Instagram para automação de DMs.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "http://localhost:8080/*",
+    "http://localhost:5173/*",
+    "https://lupusleads.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:8080/*",
+        "http://localhost:5173/*",
+        "https://lupusleads.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": ["instagram.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lupus Leads"
+  }
+}
